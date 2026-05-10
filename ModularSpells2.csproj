@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
+            Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')"/>
+    <PropertyGroup>
+        <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+        <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+        <ProjectGuid>{834FB2AC-1163-4EBD-83B6-2F46BDB1997D}</ProjectGuid>
+        <OutputType>Library</OutputType>
+        <AppDesignerFolder>Properties</AppDesignerFolder>
+        <RootNamespace>ModularSpells2</RootNamespace>
+        <AssemblyName>ModularSpells</AssemblyName>
+        <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+        <FileAlignment>512</FileAlignment>
+        <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+        <LangVersion>15.0</LangVersion>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>portable</DebugType>
+        <Optimize>false</Optimize>
+        <OutputPath>bin\Debug\</OutputPath>
+        <DefineConstants>DEBUG;TRACE</DefineConstants>
+        <ErrorReport>prompt</ErrorReport>
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <DebugType>pdbonly</DebugType>
+        <Optimize>true</Optimize>
+        <OutputPath>bin\Release\</OutputPath>
+        <DefineConstants>TRACE</DefineConstants>
+        <ErrorReport>prompt</ErrorReport>
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+    <ItemGroup>
+        <Reference Include="IngameDebugConsole.Runtime">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\IngameDebugConsole.Runtime.dll</HintPath>
+        </Reference>
+        <Reference Include="System"/>
+        <Reference Include="System.Core"/>
+        <Reference Include="System.Data"/>
+        <Reference Include="System.Xml"/>
+        <Reference Include="ThunderRoad">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\ThunderRoad.dll</HintPath>
+        </Reference>
+        <Reference Include="Unity.Addressables">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\Unity.Addressables.dll</HintPath>
+        </Reference>
+        <Reference Include="Unity.InputSystem">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\Unity.InputSystem.dll</HintPath>
+        </Reference>
+        <Reference Include="Unity.ResourceManager">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\Unity.ResourceManager.dll</HintPath>
+        </Reference>
+        <Reference Include="Unity.TextMeshPro">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\UnityEngine.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.AIModule">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\UnityEngine.AIModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.CoreModule">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.IMGUIModule">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.PhysicsModule">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.UI">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\UnityEngine.UI.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.VideoModule">
+          <HintPath>D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\Managed\UnityEngine.VideoModule.dll</HintPath>
+        </Reference>
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Include="Behaviours\ModularBow.cs" />
+        <Compile Include="Behaviours\ModularMelee.cs" />
+        <Compile Include="IPhysicSpell.cs" />
+        <Compile Include="IStaticSpell.cs" />
+        <Compile Include="Behaviours\ItemModulePalette.cs" />
+        <Compile Include="Behaviours\LinkLine.cs" />
+        <Compile Include="Behaviours\ModularWeapon.cs" />
+        <Compile Include="Behaviours\TileMesh.cs" />
+        <Compile Include="Behaviours\TilePicker.cs" />
+        <Compile Include="Behaviours\TileSlot.cs" />
+        <Compile Include="ModularThunderScript.cs" />
+        <Compile Include="PID.cs" />
+        <Compile Include="SpellCastModular.cs" />
+        <Compile Include="Statuses\Frozen.cs" />
+        <Compile Include="Statuses\StatusDataFrozen.cs" />
+        <Compile Include="Properties\AssemblyInfo.cs" />
+        <Compile Include="SpellSequence.cs" />
+        <Compile Include="Tiles\BaseClasses\CastTypeTile.cs" />
+        <Compile Include="Tiles\BaseClasses\HitSpellTile.cs" />
+        <Compile Include="Tiles\BaseClasses\SpellTypeTile.cs" />
+        <Compile Include="Tiles\BaseClasses\ModifierTile.cs" />
+        <Compile Include="Tiles\BaseClasses\SpellTile.cs" />
+        <Compile Include="Tiles\BaseClasses\StatusTile.cs" />
+        <Compile Include="Tiles\BaseClasses\Tile.cs" />
+        <Compile Include="Tiles\BaseClasses\TriggerTile.cs" />
+        <Compile Include="Tiles\CastType\BurstCast.cs" />
+        <Compile Include="Tiles\CastType\CastAboveEnemy.cs" />
+        <Compile Include="Tiles\CastType\CastFromGround.cs" />
+        <Compile Include="Tiles\CastType\Converge.cs" />
+        <Compile Include="Tiles\CastType\DelayCast.cs" />
+        <Compile Include="Tiles\CastType\MineCast.cs" />
+        <Compile Include="Tiles\CastType\Multicast.cs" />
+        <Compile Include="Tiles\CastType\RandomDirection.cs" />
+        <Compile Include="Tiles\CastType\ShoulderCast.cs" />
+        <Compile Include="Tiles\CastType\SpellRain.cs" />
+        <Compile Include="Tiles\CastType\TargetCast.cs" />
+        <Compile Include="Tiles\Modifier\ArcTrail.cs" />
+        <Compile Include="Tiles\Modifier\Guided.cs" />
+        <Compile Include="Tiles\Modifier\Homing.cs" />
+        <Compile Include="Tiles\Modifier\MetaModifier.cs" />
+        <Compile Include="Tiles\Modifier\MoltenTrail.cs" />
+        <Compile Include="Tiles\Modifier\Orbit.cs" />
+        <Compile Include="Tiles\Modifier\Weightless.cs" />
+        <Compile Include="Tiles\SpellType\SpellTypeCast.cs" />
+        <Compile Include="Tiles\SpellType\SpellTypeImbueHit.cs" />
+        <Compile Include="Tiles\SpellType\SpellTypeImbueUse.cs" />
+        <Compile Include="Tiles\SpellType\SpellTypeFlintlock.cs" />
+        <Compile Include="Tiles\SpellType\SpellTypePunch.cs" />
+        <Compile Include="Tiles\SpellType\SpellTypeThrow.cs" />
+        <Compile Include="Tiles\SpellType\SpellTypeSprayCast.cs" />
+        <Compile Include="Tiles\Spell\AllEntities.cs" />
+        <Compile Include="Tiles\Spell\ArcWireSpray.cs" />
+        <Compile Include="Tiles\Spell\Beam.cs" />
+        <Compile Include="Tiles\Spell\BlackHole.cs" />
+        <Compile Include="Tiles\Spell\EffectBubble.cs" />
+        <Compile Include="Tiles\Spell\EffectRing.cs" />
+        <Compile Include="Tiles\Spell\Explosion.cs" />
+        <Compile Include="Tiles\Spell\GravityPush.cs" />
+        <Compile Include="Tiles\Spell\LightningBolt.cs" />
+        <Compile Include="Tiles\Spell\LightningSpray.cs" />
+        <Compile Include="Tiles\Spell\Plague.cs" />
+        <Compile Include="Tiles\Spell\Projectile.cs" />
+        <Compile Include="Tiles\Spell\SelfCast.cs" />
+        <Compile Include="Tiles\Spell\Teleport.cs" />
+        <Compile Include="Tiles\Status\Antigravity.cs" />
+        <Compile Include="Tiles\Status\Atomize.cs" />
+        <Compile Include="Tiles\Status\Cleanse.cs" />
+        <Compile Include="Tiles\Status\Clone.cs" />
+        <Compile Include="Tiles\Status\Disarm.cs" />
+        <Compile Include="Tiles\Status\Discombobulate.cs" />
+        <Compile Include="Tiles\Status\Dismember.cs" />
+        <Compile Include="Tiles\Status\Force.cs" />
+        <Compile Include="Tiles\Status\Scale.cs" />
+        <Compile Include="Tiles\Status\StatusApplier.cs" />
+        <Compile Include="Tiles\TileGroup.cs" />
+        <Compile Include="Tiles\Trigger\CastAfterDelay.cs" />
+        <Compile Include="Tiles\Trigger\CastOnRecast.cs" />
+        <Compile Include="Tiles\Trigger\CastOnHit.cs" />
+        <Compile Include="Tiles\Trigger\CastOnHitCreature.cs" />
+        <Compile Include="Tiles\Trigger\CastOnHitItem.cs" />
+        <Compile Include="Tiles\Trigger\CastWhileFlying.cs" />
+        <Compile Include="Tiles\Trigger\CastOnPierce.cs" />
+        <Compile Include="Tiles\Trigger\TwinCast.cs" />
+    </ItemGroup>
+    <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+    <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+         Other similar extension points exist, see Microsoft.Common.targets.
+    <Target Name="BeforeBuild">
+    </Target>
+    <Target Name="AfterBuild">
+    </Target>
+        copy /Y $(TargetPath) "E:\U12SDK\BuildStaging\Catalogs\default\EnhancedHover"
+        copy /Y "$(TargetDir)\$(TargetName).pdb" "E:\U12SDK\BuildStaging\Catalogs\default\EnhancedHover"
+    -->
+    <PropertyGroup>
+    <PostBuildEvent>
+        copy /Y $(TargetPath) "D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\StreamingAssets\Mods\ModularSpells"
+        copy /Y "$(TargetDir)\$(TargetName).pdb" "D:\Games\Steam\steamapps\common\Blade &amp; Sorcery\BladeAndSorcery_Data\StreamingAssets\Mods\ModularSpells"
+        copy /Y $(TargetPath) "H:\BasSDK\BuildStaging\Catalogs\Mods\ModularSpells"
+        copy /Y "$(TargetDir)\$(TargetName).pdb" "H:\BasSDK\BuildStaging\Catalogs\Mods\ModularSpells"</PostBuildEvent>
+    </PropertyGroup>
+</Project>
