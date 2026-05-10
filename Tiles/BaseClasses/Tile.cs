@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ModularSpells;
 
-public abstract class Tile : CustomData
+public abstract class Tile : CustomData, IContainerLoadable<Tile>
 {
     public string displayName;
     public string description;
@@ -47,4 +47,12 @@ public abstract class Tile : CustomData
 
     public abstract Color Color { get; }
     public abstract string Category { get; }
+    public void OnLoadedFromContainer(Container container)
+    {
+    }
+
+    public ContainerContent InstanceContent()
+    {
+        return new TileContent { referenceID = id };
+    }
 }

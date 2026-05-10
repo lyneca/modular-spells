@@ -90,13 +90,16 @@
         <Compile Include="Behaviours\TileMesh.cs" />
         <Compile Include="Behaviours\TilePicker.cs" />
         <Compile Include="Behaviours\TileSlot.cs" />
+        <Compile Include="ItemModuleTileUnlocker.cs" />
+        <Compile Include="LevelModuleTileSurvival.cs" />
+        <Compile Include="ModularSaveManager.cs" />
         <Compile Include="ModularThunderScript.cs" />
-        <Compile Include="PID.cs" />
         <Compile Include="SpellCastModular.cs" />
         <Compile Include="Statuses\Frozen.cs" />
         <Compile Include="Statuses\StatusDataFrozen.cs" />
         <Compile Include="Properties\AssemblyInfo.cs" />
         <Compile Include="SpellSequence.cs" />
+        <Compile Include="TileContent.cs" />
         <Compile Include="Tiles\BaseClasses\CastTypeTile.cs" />
         <Compile Include="Tiles\BaseClasses\HitSpellTile.cs" />
         <Compile Include="Tiles\BaseClasses\SpellTypeTile.cs" />

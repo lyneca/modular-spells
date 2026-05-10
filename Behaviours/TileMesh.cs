@@ -72,7 +72,7 @@ public class TileMesh : MonoBehaviour
     public SpriteRenderer groupIcon;
     public Collider collider;
     public int currentIndex;
-    public RBPID pid;
+    public PIDController pid;
     protected Transform pidTarget;
     protected Vector3 pidTargetPos;
     protected Quaternion pidTargetRot;
@@ -89,7 +89,7 @@ public class TileMesh : MonoBehaviour
         nameText.gameObject.SetActive(false);
         nameText.transform.parent.SetParent(null);
         rb = GetComponent<Rigidbody>();
-        pid = new RBPID(rb, forceMode: ForceMode.Acceleration, maxForce: 10000)
+        pid = new PIDController(rb, forceMode: ForceMode.Acceleration, maxForce: 10000)
             .Position(1000, 0, 100)
             .Rotation(3000, 0, 300);
 

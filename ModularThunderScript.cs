@@ -1,4 +1,8 @@
-﻿using IngameDebugConsole;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using IngameDebugConsole;
 using ThunderRoad;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -24,10 +28,117 @@ public class ModularThunderScript : ThunderScript
             if (time != EventTime.OnEnd) return;
             TilePicker.Init();
             LinkLine.Init();
+            ModularSaveManager.Init();
         };
+
+        try
+        {
+            GenerateUnlockerItems();
+            GenerateLootTables();
+            GenerateBundles();
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Warning: Caught following exception during Modular Spells script loading:");
+            Debug.LogException(e);
+        }
+    }
+    
+    public static void GenerateUnlockerItems()
+    {
+        SetLoadingText("Generating Modular Spells Items");
+        foreach (var tile in Catalog.GetDataList<Tile>())
+        {
+            var data = new ItemData
+            {
+                id = $"TileUnlocker{tile.id}",
+                allowedStorage = 0,
+                displayName = tile.displayName,
+                author = "lyneca",
+                description = tile.description,
+            };
+            data.modules = [new ItemModuleTileUnlocker { itemData = data, tileId = tile.id }];
+            Catalog.GetDataList(Category.Item).Add(data);
+        }
+        RestoreLoadingText();
     }
 
-    public void RefreshTouchedMesh(Side side)
+    public static readonly Type[] TileTypes =
+    [
+        typeof(Tile),
+        typeof(CastTypeTile),
+        typeof(ModifierTile),
+        typeof(SpellTile),
+        typeof(SpellTypeTile),
+        typeof(StatusTile),
+        typeof(TriggerTile)
+    ];
+
+    private static string loadingText;
+
+    public static void SetLoadingText(string text)
+    {
+        loadingText ??= LoadingCamera.local.additionalLoadingInfoText;
+        LoadingCamera.local.additionalLoadingInfoText = text;
+    }
+
+    public static void RestoreLoadingText()
+    {
+        LoadingCamera.local.additionalLoadingInfoText = loadingText;
+        loadingText = null;
+    }
+
+    public static void GenerateLootTables()
+    {
+        SetLoadingText("Generating Modular Spells Loot Tables");
+        foreach (var type in TileTypes)
+        {
+            var drops = Catalog
+                .GetDataList(Category.Custom)
+                .Where(data => type.IsAssignableFrom(data.GetType()))
+                .Select(tile => new LootTable.Drop
+                {
+                    referenceID = $"TileUnlocker{tile.id}",
+                    reference = LootTable.Drop.Reference.Item
+                })
+                .ToList();
+
+            var table = new LootTable
+            {
+                id = "TileLoot" + type.Name,
+                levelledDrops =
+                [
+                    new LootTable.DropLevel
+                    {
+                        dropLevel = 0,
+                        drops = drops
+                    }
+                ]
+            };
+            Catalog
+                .GetDataList(Category.LootTable)
+                .Add(table);
+        }
+        RestoreLoadingText();
+    }
+
+    public static void GenerateBundles()
+    {
+        SetLoadingText("Generating Modular Spells Bundles");
+        foreach (var type in TileTypes)
+        {
+            var bundle = new BundleData
+            {
+                id = $"RandomTileBundle{type.Name}",
+                isArmorBundle = false,
+                lootTables = [$"TileLoot{type.Name}"]
+            };
+            Catalog.GetDataList(Category.Bundle).Add(bundle);
+        }
+        RestoreLoadingText();
+    }
+
+    public static void RefreshTouchedMesh(Side side)
     {
         var nearest = Player.currentCreature.GetHand(side).nearestInteractable;
         ref var lastTouched = ref side == Side.Left ? ref hoverTileLeft : ref hoverTileRight;
